@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Mayur Patil – IMCA Student & Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #eef2f8;
+            --surface: #ffffff;
+            --ink: #14213d;
+            --muted: #4d5b78;
+            --line: #d5dcea;
+            --accent: #2b59ff;
+            --accent-ink: #ffffff;
+            --code-bg: #14213d;
+            --code-ink: #dfe7ff;
+            --code-dim: #8fa0c8;
+            --code-hi: #ffc857;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0d1424;
+                --surface: #151e33;
+                --ink: #e8edf9;
+                --muted: #a2aecb;
+                --line: #263150;
+                --accent: #7b9bff;
+                --accent-ink: #0d1424;
+                --code-bg: #0a101d;
+                --code-ink: #dfe7ff;
+                --code-dim: #7385b0;
+                --code-hi: #ffc857;
+                color-scheme: dark;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0d1424;
+            --surface: #151e33;
+            --ink: #e8edf9;
+            --muted: #a2aecb;
+            --line: #263150;
+            --accent: #7b9bff;
+            --accent-ink: #0d1424;
+            --code-bg: #0a101d;
+            --code-ink: #dfe7ff;
+            --code-dim: #7385b0;
+            --code-hi: #ffc857;
+            color-scheme: dark;
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+            scroll-behavior: smooth
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+            font-size: 1.0625rem;
+            line-height: 1.6
+        }
+
+        a {
+            color: inherit
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 4px
+        }
+
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 1.25rem
+        }
+
+        header .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.25rem;
+            padding-bottom: 1.25rem;
+            gap: 1rem;
+            flex-wrap: wrap
+        }
+
+        .logo {
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 1.15rem
+        }
+
+        nav {
+            display: flex;
+            gap: 1.4rem
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--muted);
+            font-weight: 600
+        }
+
+        nav a:hover {
+            color: var(--accent)
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            padding: 3.5rem 0 5rem
+        }
+
+        h1 {
+            font-size: clamp(2.8rem, 7vw, 5.2rem);
+            line-height: 1;
+            letter-spacing: -.03em;
+            font-weight: 800;
+            margin: 0 0 1.25rem
+        }
+
+        .lede {
+            font-size: 1.2rem;
+            color: var(--muted);
+            max-width: 30em;
+            margin: 0 0 2rem
+        }
+
+        .btns {
+            display: flex;
+            gap: .75rem;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            display: inline-block;
+            padding: .8rem 1.4rem;
+            border-radius: 999px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid var(--accent);
+            transition: background .15s, color .15s
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            color: var(--accent-ink)
+        }
+
+        .btn.ghost {
+            color: var(--accent)
+        }
+
+        .btn:hover {
+            transform: translateY(-1px)
+        }
+
+        .code {
+            background: var(--code-bg);
+            color: var(--code-ink);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 18px 40px -18px rgba(20, 33, 61, .45)
+        }
+
+        .code-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: .6rem .9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, .1);
+            font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+            font-size: .85rem;
+            color: var(--code-dim)
+        }
+
+        pre {
+            margin: 0;
+            padding: 1.1rem 1.2rem;
+            font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+            font-size: .9rem;
+            line-height: 1.7;
+            overflow-x: auto
+        }
+
+        .k {
+            color: var(--code-hi)
+        }
+
+        .s {
+            color: #8be0b0
+        }
+
+        .c {
+            color: var(--code-dim)
+        }
+
+        .out {
+            min-height: 5.6rem;
+            border-top: 1px dashed rgba(255, 255, 255, .18);
+            color: #8be0b0
+        }
+
+        section {
+            padding: 4rem 0;
+            border-top: 1px solid var(--line)
+        }
+
+        h2 {
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
+            letter-spacing: -.02em;
+            line-height: 1.1;
+            margin: 0 0 1.5rem;
+            font-weight: 800
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem
+        }
+
+        .about p {
+            margin: 0 0 1rem;
+            max-width: 34em
+        }
+
+        .facts {
+            margin: 0;
+            display: grid;
+            gap: 1rem;
+            align-content: start
+        }
+
+        .facts dt {
+            font-weight: 600;
+            color: var(--muted);
+            font-size: .95rem
+        }
+
+        .facts dd {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 600
+        }
+
+        .skills {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem
+        }
+
+        .skills li {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 1.3rem
+        }
+
+        .skills strong {
+            display: block;
+            font-size: 1.6rem;
+            margin-bottom: .3rem;
+            letter-spacing: -.01em
+        }
+
+        .skills span {
+            color: var(--muted);
+            font-size: .98rem
+        }
+
+        .projects {
+            display: grid;
+            gap: 0
+        }
+
+        .proj {
+            display: grid;
+            grid-template-columns: 12rem 1fr;
+            gap: 1.5rem;
+            padding: 1.4rem 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .proj:first-child {
+            padding-top: 0
+        }
+
+        .proj h3 {
+            margin: 0;
+            font-size: 1.25rem
+        }
+
+        .proj p {
+            margin: 0;
+            color: var(--muted);
+            max-width: 40em
+        }
+
+        .tag {
+            display: block;
+            margin-top: .25rem;
+            font-size: .9rem;
+            color: var(--accent);
+            font-weight: 600
+        }
+
+        .contact p {
+            max-width: 32em;
+            color: var(--muted);
+            margin: 0 0 1.5rem
+        }
+
+        footer {
+            padding: 2rem 0 3rem;
+            color: var(--muted);
+            font-size: .95rem;
+            border-top: 1px solid var(--line)
+        }
+
+        @media (max-width:860px) {
+
+            .hero,
+            .about {
+                grid-template-columns: 1fr;
+                gap: 2rem
+            }
+
+            .skills {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .proj {
+                grid-template-columns: 1fr;
+                gap: .4rem
+            }
+        }
+
+        @media (max-width:420px) {
+            nav {
+                gap: 1rem
+            }
+
+            .skills {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            .btn {
+                transition: none
+            }
+
+            .btn:hover {
+                transform: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <a class="logo" href="#top">Mayur Patil</a>
+            <nav aria-label="Main">
+                <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a
+                    href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <div class="wrap">
+            <div class="hero">
+                <div>
+                    <h1>Mayur Patil</h1>
+                    <p class="lede">IMCA student at Acropolis Institute of Technology and Research. I write C and C++
+                        and build clean pages with HTML and CSS.</p>
+                    <div class="btns">
+                        <a class="btn primary" href="#projects">See my projects</a>
+                        <a class="btn ghost" href="#contact">Get in touch</a>
+                    </div>
+                </div>
+                <div class="code" aria-label="A small C program that introduces Mayur">
+                    <div class="code-bar"><span>hello.c</span><span>output</span></div>
+                    <pre><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">"Mayur Patil\n"</span>);
+    printf(<span class="s">"IMCA, Acropolis\n"</span>);
+    printf(<span class="s">"C | C++ | HTML | CSS\n"</span>);
+    <span class="k">return</span> 0;
+}</pre>
+                    <pre class="out" aria-label="Program output">Mayur Patil
+IMCA, Acropolis
+C | C++ | HTML | CSS</pre>
+                </div>
+            </div>
+        </div>
+
+        <section id="about">
+            <div class="wrap about">
+                <div>
+                    <h2>About me</h2>
+                    <p>I’m pursuing the Integrated Master of Computer Applications (IMCA) at Acropolis Institute of
+                        Technology and Research. I like understanding how programs work from the ground up, which is why
+                        I started with C and C++.</p>
+                    <p>I also enjoy HTML and CSS, because they let me turn an idea into something people can open and
+                        use right away.</p>
+                </div>
+                <dl class="facts">
+                    <div>
+                        <dt>Studying</dt>
+                        <dd>IMCA</dd>
+                    </div>
+                    <div>
+                        <dt>College</dt>
+                        <dd>Acropolis Institute of Technology and Research</dd>
+                    </div>
+                    <div>
+                        <dt>Focus</dt>
+                        <dd>Programming fundamentals and web pages</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="wrap">
+                <h2>Skills</h2>
+                <ul class="skills">
+                    <li><strong>C</strong><span>Pointers, arrays, functions and file handling.</span></li>
+                    <li><strong>C++</strong><span>Classes, inheritance and the standard library.</span></li>
+                    <li><strong>HTML</strong><span>Semantic, accessible page structure.</span></li>
+                    <li><strong>CSS</strong><span>Responsive layouts with Flexbox and Grid.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="wrap">
+                <h2>Projects</h2>
+                <div class="projects">
+                    <article class="proj">
+                        <div>
+                            <h3>Student Record Manager</h3><span class="tag">C</span>
+                        </div>
+                        <p>A console program to add, search, edit and delete student records, saved to a file.</p>
+                    </article>
+                    <article class="proj">
+                        <div>
+                            <h3>Bank Account Simulator</h3><span class="tag">C++</span>
+                        </div>
+                        <p>An object-oriented program with deposit, withdraw and balance features using classes.</p>
+                    </article>
+                    <article class="proj">
+                        <div>
+                            <h3>Personal Landing Page</h3><span class="tag">HTML, CSS</span>
+                        </div>
+                        <p>A responsive one-page site built with semantic HTML and custom CSS.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="wrap">
+                <h2>Contact</h2>
+                <p>Looking for an internship or want to work on something together? Send me a message.</p>
+                <div class="btns">
+                    <a class="btn primary" href="mailto:mayur@example.com">Email me</a>
+                    <a class="btn ghost" href="https://github.com/" rel="noopener">GitHub</a>
+                    <a class="btn ghost" href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">© 2026 Mayur Patil</div>
+    </footer>
+</body>
+
+</html>
